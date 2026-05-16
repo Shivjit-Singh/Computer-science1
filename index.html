@@ -1,0 +1,1688 @@
+
+<h2 class="sr-only">GNDU Data Structures exam strategy dashboard — topic prediction scores, danger zones, predicted paper, and 2-day revision plan</h2>
+
+<style>
+:root {
+  --amber: #BA7517;
+  --amber-bg: #FAEEDA;
+  --amber-light: #FAC775;
+  --red: #A32D2D;
+  --red-bg: #FCEBEB;
+  --red-light: #F7C1C1;
+  --green: #3B6D11;
+  --green-bg: #EAF3DE;
+  --teal: #0F6E56;
+  --teal-bg: #E1F5EE;
+  --blue: #185FA5;
+  --blue-bg: #E6F1FB;
+  --coral: #993C1D;
+  --coral-bg: #FAECE7;
+  --purple: #534AB7;
+  --purple-bg: #EEEDFE;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --amber: #FAC775;
+    --amber-bg: #412402;
+    --amber-light: #633806;
+    --red: #F7C1C1;
+    --red-bg: #501313;
+    --red-light: #791F1F;
+    --green: #C0DD97;
+    --green-bg: #173404;
+    --teal: #9FE1CB;
+    --teal-bg: #04342C;
+    --blue: #B5D4F4;
+    --blue-bg: #042C53;
+    --coral: #F5C4B3;
+    --coral-bg: #4A1B0C;
+    --purple: #CECBF6;
+    --purple-bg: #26215C;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.header {
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.header-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-md);
+  letter-spacing: 0.02em;
+}
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); }
+
+.meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.meta span { display: flex; align-items: center; gap: 4px; }
+
+.alert-banner {
+  margin: 1rem 1.25rem;
+  padding: 10px 14px;
+  border-radius: var(--border-radius-md);
+  background: var(--red-bg);
+  border: 0.5px solid var(--red-light);
+  border-left: 3px solid var(--red);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+.alert-banner strong { color: var(--red); font-weight: 500; }
+
+.section-flip {
+  margin: 0 1.25rem 1rem;
+  padding: 12px 14px;
+  border-radius: var(--border-radius-md);
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.section-flip-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.flip-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.flip-col-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  text-align: center;
+}
+.flip-item {
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 4px;
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.flip-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 20px;
+}
+.flip-arrow-item {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1;
+  height: 27px;
+  display: flex;
+  align-items: center;
+}
+.sec-a { border-left: 3px solid var(--purple); }
+.sec-b { border-left: 3px solid var(--blue); }
+.sec-c { border-left: 3px solid var(--teal); }
+.sec-d { border-left: 3px solid var(--amber); }
+.new-tag {
+  font-size: 10px;
+  background: var(--red-bg);
+  color: var(--red);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  padding: 0 1.25rem;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  font-size: 13px;
+  font-weight: 400;
+  padding: 8px 12px;
+  border: none;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  margin-bottom: -0.5px;
+  font-family: var(--font-sans);
+}
+.tab-btn.active {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.tab-content { display: none; padding: 1rem 1.25rem; }
+.tab-content.active { display: block; }
+
+.section-intro {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+  line-height: 1.5;
+}
+
+.topic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 1rem;
+  table-layout: fixed;
+}
+.topic-table th {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.topic-table td {
+  padding: 8px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-primary);
+  vertical-align: top;
+}
+.topic-table tr:last-child td { border-bottom: none; }
+.topic-name { font-weight: 500; margin-bottom: 2px; }
+.topic-type { font-size: 11px; color: var(--color-text-secondary); }
+
+.tier-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+}
+.tier-s { background: var(--green-bg); color: var(--green); }
+.tier-a { background: var(--teal-bg); color: var(--teal); }
+.tier-b { background: var(--blue-bg); color: var(--blue); }
+.tier-c { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+
+.danger-flag {
+  display: inline-block;
+  font-size: 10px;
+  background: var(--red-bg);
+  color: var(--red);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--color-border-tertiary);
+  border-radius: 99px;
+  overflow: hidden;
+  min-width: 40px;
+}
+.score-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+.fill-s { background: var(--green); }
+.fill-a { background: var(--teal); }
+.fill-b { background: var(--blue); }
+.fill-c { background: var(--color-text-secondary); }
+.score-num {
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 32px;
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+
+.freq-dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-hit { background: var(--teal); }
+.dot-miss { background: var(--color-border-tertiary); }
+.dot-new { background: var(--amber); }
+
+.subsection-head {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 1rem 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+
+.danger-box {
+  background: var(--red-bg);
+  border: 0.5px solid var(--red-light);
+  border-left: 3px solid var(--red);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+.danger-box .danger-title {
+  font-weight: 500;
+  color: var(--red);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.danger-box ul { padding-left: 16px; margin-top: 4px; }
+.danger-box li { margin-bottom: 2px; }
+
+.predicted-q {
+  padding: 12px 14px;
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  margin-bottom: 10px;
+  background: var(--color-background-primary);
+}
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.q-num {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.q-prob {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.prob-certain { background: var(--green-bg); color: var(--green); }
+.prob-high { background: var(--teal-bg); color: var(--teal); }
+.prob-medium { background: var(--blue-bg); color: var(--blue); }
+.prob-wildcard { background: var(--amber-bg); color: var(--amber); }
+.prob-danger { background: var(--red-bg); color: var(--red); }
+
+.q-text {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.q-marks {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+.q-keypoints {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+  padding: 8px 10px;
+  border-radius: var(--border-radius-md);
+  line-height: 1.6;
+}
+.q-keypoints strong { color: var(--color-text-primary); font-weight: 500; }
+
+.section-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.section-letter {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.plan-day {
+  margin-bottom: 1.5rem;
+}
+.plan-day-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-block {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0;
+  margin-bottom: 4px;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  border: 0.5px solid var(--color-border-tertiary);
+}
+.plan-time {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 10px;
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  border-right: 0.5px solid var(--color-border-tertiary);
+}
+.plan-task {
+  font-size: 13px;
+  padding: 8px 12px;
+  color: var(--color-text-primary);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--color-background-primary);
+}
+.plan-task-inner { flex: 1; }
+.plan-task-note { font-size: 11px; color: var(--color-text-secondary); margin-top: 1px; }
+
+.immortal-box {
+  background: var(--green-bg);
+  border: 0.5px solid var(--green);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+.immortal-box .im-title { font-weight: 500; color: var(--green); margin-bottom: 4px; }
+
+.marks-calc {
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 14px;
+  margin-bottom: 1rem;
+}
+.marks-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.marks-row:last-child { border-bottom: none; }
+.marks-label { color: var(--color-text-secondary); }
+.marks-value { font-weight: 500; color: var(--color-text-primary); }
+.marks-total { font-size: 15px; }
+.marks-total .marks-label { color: var(--color-text-primary); font-weight: 500; }
+.marks-total .marks-value { color: var(--green); }
+
+.topic-table th:nth-child(1) { width: 42%; }
+.topic-table th:nth-child(2) { width: 16%; }
+.topic-table th:nth-child(3) { width: 24%; }
+.topic-table th:nth-child(4) { width: 18%; }
+</style>
+
+<div class="header">
+  <div class="header-top">
+    <h1>GNDU Exam Strategy Dashboard</h1>
+    <span class="badge badge-red">2 days left</span>
+    <span class="badge badge-amber">Syllabus: 2024-28 NEP</span>
+  </div>
+  <div class="meta">
+    <span><i class="ti ti-file-text" aria-hidden="true"></i> 6 PYQs analysed (D18–D24)</span>
+    <span><i class="ti ti-layout-grid" aria-hidden="true"></i> 4 syllabus versions compared</span>
+    <span><i class="ti ti-target" aria-hidden="true"></i> 5 questions from 8 (at least 1/section)</span>
+    <span><i class="ti ti-chart-bar" aria-hidden="true"></i> 75 marks total · 15 marks/question</span>
+  </div>
+</div>
+
+<div class="alert-banner">
+  <strong>Critical: The sections have completely flipped.</strong> Old Section D (OOP) is now Sections A+B. Old Sections A+B+C (DS/Stacks/Sorting/Searching) are now Section C. Section D is entirely new (Trees, Graphs, Files). Using PYQ section numbers to guess your exam sections will cost you marks.
+</div>
+
+<div class="section-flip">
+  <div class="section-flip-title">Section restructuring map — old (2019-25) → new (2024-28)</div>
+  <div class="flip-grid">
+    <div>
+      <div class="flip-col-title">Old syllabus</div>
+      <div class="flip-item sec-a">Section A: DS intro · Arrays · Linked Lists</div>
+      <div class="flip-item sec-b">Section B: Stack · Queue · Sorting</div>
+      <div class="flip-item sec-c">Section C: Sorting · Searching</div>
+      <div class="flip-item sec-d">Section D: OOP · Classes · Inheritance</div>
+    </div>
+    <div class="flip-arrow">
+      <div class="flip-arrow-item">→</div>
+      <div class="flip-arrow-item">→</div>
+      <div class="flip-arrow-item">→</div>
+      <div class="flip-arrow-item">→</div>
+    </div>
+    <div>
+      <div class="flip-col-title">New syllabus (your exam)</div>
+      <div class="flip-item sec-c">Section C: DS · Arrays · Stack · Sorting · Linked Lists</div>
+      <div class="flip-item sec-c">Section C (continued)</div>
+      <div class="flip-item sec-c">Section C (continued)</div>
+      <div class="flip-item sec-a">Section A: OOP basics · Classes · Constructors<br>Section B: Inheritance · Overloading · <span class="new-tag">File I/O NEW</span></div>
+    </div>
+  </div>
+  <div style="margin-top: 10px; font-size: 12px; color: var(--color-text-secondary);">
+    Section D (new) = Queue + <span style="color: var(--red);">Trees (BST/AVL/B-Tree) NEW</span> + <span style="color: var(--red);">Graphs NEW</span> + <span style="color: var(--red);">File Organization NEW</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="switchTab('secA')">Section A</button>
+  <button class="tab-btn" onclick="switchTab('secB')">Section B</button>
+  <button class="tab-btn" onclick="switchTab('secC')">Section C</button>
+  <button class="tab-btn" onclick="switchTab('secD')">Section D</button>
+  <button class="tab-btn" onclick="switchTab('paper')">Predicted paper</button>
+  <button class="tab-btn" onclick="switchTab('plan')">2-day plan</button>
+</div>
+
+<div id="tab-overview" class="tab-content active">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1rem;">
+    <div style="background: var(--green-bg); border-radius: var(--border-radius-md); padding: 12px; text-align: center;">
+      <div style="font-size: 11px; color: var(--green); font-weight: 500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">S-tier topics</div>
+      <div style="font-size: 24px; font-weight: 500; color: var(--green);">6</div>
+      <div style="font-size: 11px; color: var(--green);">Near certain (90%+)</div>
+    </div>
+    <div style="background: var(--teal-bg); border-radius: var(--border-radius-md); padding: 12px; text-align: center;">
+      <div style="font-size: 11px; color: var(--teal); font-weight: 500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">A-tier topics</div>
+      <div style="font-size: 24px; font-weight: 500; color: var(--teal);">4</div>
+      <div style="font-size: 11px; color: var(--teal);">Very likely (75–89%)</div>
+    </div>
+    <div style="background: var(--red-bg); border-radius: var(--border-radius-md); padding: 12px; text-align: center;">
+      <div style="font-size: 11px; color: var(--red); font-weight: 500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">Danger zones</div>
+      <div style="font-size: 24px; font-weight: 500; color: var(--red);">7</div>
+      <div style="font-size: 11px; color: var(--red);">New · High EV to prepare</div>
+    </div>
+    <div style="background: var(--amber-bg); border-radius: var(--border-radius-md); padding: 12px; text-align: center;">
+      <div style="font-size: 11px; color: var(--amber); font-weight: 500; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">Immortal topic</div>
+      <div style="font-size: 24px; font-weight: 500; color: var(--amber);">1</div>
+      <div style="font-size: 11px; color: var(--amber);">Queue — 6/6 years</div>
+    </div>
+  </div>
+
+  <div class="subsection-head">Top 5 highest-probability topics (master these first)</div>
+  <table class="topic-table">
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Section</th>
+        <th>Score</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="topic-name">Stack + Infix→Postfix</div><div class="topic-type">Algorithm · Code</div></td>
+        <td><span class="badge badge-teal">C</span></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 93%;"></div></div>
+            <span class="score-num">0.93</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S</span></td>
+      </tr>
+      <tr>
+        <td><div class="topic-name">Linked Lists (operations)</div><div class="topic-type">Algorithm · Diagram</div></td>
+        <td><span class="badge badge-teal">C</span></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 93%;"></div></div>
+            <span class="score-num">0.93</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S</span></td>
+      </tr>
+      <tr>
+        <td><div class="topic-name">Queue + operations</div><div class="topic-type">IMMORTAL · 6/6 years</div></td>
+        <td><span class="badge badge-amber">D</span></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 100%;"></div></div>
+            <span class="score-num">1.00</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S</span></td>
+      </tr>
+      <tr>
+        <td><div class="topic-name">Constructors &amp; Destructors</div><div class="topic-type">Theory · Code</div></td>
+        <td><span class="badge badge-purple">A</span></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 87%;"></div></div>
+            <span class="score-num">0.87</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S</span></td>
+      </tr>
+      <tr>
+        <td><div class="topic-name">Inheritance (all types)</div><div class="topic-type">Theory · Code · Compare</div></td>
+        <td><span class="badge badge-blue">B</span></td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 87%;"></div></div>
+            <span class="score-num">0.87</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="immortal-box">
+    <div class="im-title"><i class="ti ti-crown" aria-hidden="true"></i> Immortal topic: Queue</div>
+    A Queue question has appeared in every single paper across all 6 years. It will appear. Do not skip it. Circular Queue has appeared in 3/6 years and is rising.
+  </div>
+
+  <div class="danger-box">
+    <div class="danger-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> 7 danger zones — first paper under new syllabus</div>
+    These topics have zero PYQ history but are in the new syllabus. The paper setter WILL signal the change with at least 1-2 of these. Prepare each at statement + 1 example level (30 min each minimum).
+    <ul>
+      <li>Virtual functions (Section B) — deepened polymorphism</li>
+      <li>Friend Functions &amp; Friend Classes (Section B)</li>
+      <li>File Handling — read/write class objects (Section B) — course was RENAMED for this</li>
+      <li>Dynamic Memory: new/delete operators (Section B)</li>
+      <li>Pointer Arithmetic basics (Section B)</li>
+      <li>Trees: BST, AVL, B-Trees, B+ Trees (Section D)</li>
+      <li>Graphs: adjacency matrix/list, traversal (Section D)</li>
+    </ul>
+  </div>
+
+  <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+    <strong style="color: var(--color-text-primary);">Zero-risk calculation:</strong> If you master only Stack, Linked Lists, Queue, Constructors/Destructors, and Inheritance — and score 80% on each — that's 5 × 15 × 0.80 = <strong style="color: var(--color-text-primary);">60 marks (80%)</strong>. Tier 2 and Danger Zone prep is bonus, not required.
+  </div>
+</div>
+
+<div id="tab-secA" class="tab-content">
+  <div class="section-intro">
+    <strong>Section A covers:</strong> OOP vs Procedural, C++ fundamentals (variables, data types, operators, I/O, control statements), Objects &amp; Classes, Constructors &amp; Destructors, Access Specifiers (public, private, protected), Functions (inbuilt, user-defined, recursion).<br>
+    <strong>What changed:</strong> This entire section is NEW in structure. Old papers had this content in Section D. The syllabus now explicitly adds "OOP v/s Procedural", "Evolution of C++", "protected" access specifier, "recursion", and I/O control statements. Attempt 1 question from here.
+  </div>
+  <table class="topic-table">
+    <thead>
+      <tr><th>Topic</th><th>PYQ frequency</th><th>Prediction score</th><th>Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="topic-name">Constructors &amp; Destructors</div>
+          <div class="topic-type">Theory · Code — types, dynamic memory</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit" title="D18"></div>
+            <div class="dot dot-hit" title="D20"></div>
+            <div class="dot dot-miss" title="D21"></div>
+            <div class="dot dot-hit" title="D22"></div>
+            <div class="dot dot-miss" title="D23"></div>
+            <div class="dot dot-hit" title="D24"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Rising ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 87%;"></div></div>
+            <span class="score-num">0.87</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Near certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Classes &amp; Objects</div>
+          <div class="topic-type">Theory · Code — definition, access in C++</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Stable</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-a" style="width: 74%;"></div></div>
+            <span class="score-num">0.74</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-a">A · Very likely</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">OOP vs Procedural<span class="danger-flag">NEW FORMAT</span></div>
+          <div class="topic-type">Theory · Compare — first paper bonus applies</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">1/6 years · +15% first-paper bonus</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 69%;"></div></div>
+            <span class="score-num">0.69</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Access Specifiers</div>
+          <div class="topic-type">Theory — public, private, protected (NEW: protected)</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">1/6 years · Usually asked as sub-part</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-c" style="width: 54%;"></div></div>
+            <span class="score-num">0.54</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-c">C · Medium</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Functions &amp; Recursion<span class="danger-flag">NEW</span></div>
+          <div class="topic-type">Theory · Code — inbuilt, user-defined, recursion</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--amber); margin-top: 3px;">0/6 years · Brand new addition</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-c" style="width: 51%;"></div></div>
+            <span class="score-num">0.51</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-c">C · Low</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="danger-box">
+    <div class="danger-title">What to write for Section A questions</div>
+    <ul>
+      <li>Constructors: define, types (default/parameterized/copy), write a class with constructor + destructor showing dynamic allocation</li>
+      <li>OOP vs Procedural: make a comparison table — encapsulation, data hiding, reusability, modularity</li>
+      <li>Classes: define class, show object creation, member access using dot operator, code example with access specifiers</li>
+    </ul>
+  </div>
+</div>
+
+<div id="tab-secB" class="tab-content">
+  <div class="section-intro">
+    <strong>Section B covers:</strong> Operator Overloading (arithmetic, relational, assignment), Inheritance (hierarchies, public/private, levels, overloading vs overriding), Virtual Functions, Friend Functions &amp; Classes, Dynamic Memory (new/delete), Pointer Arithmetic basics, File Handling (read/write class objects).<br>
+    <strong>What changed:</strong> Operator Overloading and Inheritance moved here from old Section D. Critical additions: Virtual Functions, Friend Functions, Pointer Arithmetic, and File Handling are ALL new. The course was renamed "File Processing" — file handling WILL be tested.
+  </div>
+  <table class="topic-table">
+    <thead>
+      <tr><th>Topic</th><th>PYQ frequency</th><th>Prediction score</th><th>Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="topic-name">Inheritance (all forms)</div>
+          <div class="topic-type">Theory · Code — single, multiple, hierarchical, overriding</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Strong rising trend ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 87%;"></div></div>
+            <span class="score-num">0.87</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Near certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Operator Overloading</div>
+          <div class="topic-type">Theory · Code — rules, binary overload, operators that can't be overloaded</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Stable</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-a" style="width: 74%;"></div></div>
+            <span class="score-num">0.74</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-a">A · Very likely</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Polymorphism + Virtual Functions<span class="danger-flag">DEEPENED</span></div>
+          <div class="topic-type">Theory · Code — types of polymorphism, virtual function mechanism</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">1/6 (polymorphism) · Virtual fns: zero PYQ</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 70%;"></div></div>
+            <span class="score-num">0.70</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Friend Functions &amp; Classes<span class="danger-flag">NEW</span></div>
+          <div class="topic-type">Theory · Code — syntax, use case, access rules</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--amber); margin-top: 3px;">0/6 years · First-paper bonus applies</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 66%;"></div></div>
+            <span class="score-num">0.66</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Danger zone</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">File Handling (class I/O)<span class="danger-flag">NEW · HIGH EV</span></div>
+          <div class="topic-type">Theory · Code — fstream, read/write objects to file</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--red); margin-top: 3px;">0/6 years · Course RENAMED for this topic</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 66%;"></div></div>
+            <span class="score-num">0.66</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Danger zone</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Dynamic Memory (new/delete)<span class="danger-flag">NEW</span></div>
+          <div class="topic-type">Theory · Code — new, delete, pointer with class</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">1/6 (as part of constructor Q) · Explicit in new syllabus</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-c" style="width: 54%;"></div></div>
+            <span class="score-num">0.54</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-c">C · Medium</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="danger-box">
+    <div class="danger-title">File Handling — 30-minute crash prep (high expected value)</div>
+    Know: fstream / ifstream / ofstream · open(), close(), read(), write() · Writing a class object to binary file using write(reinterpret_cast&lt;char*&gt;(&amp;obj), sizeof(obj)) · Reading back using read(). Even getting the concept + one working example correct earns 8-10 marks on a 15-mark question.
+  </div>
+</div>
+
+<div id="tab-secC" class="tab-content">
+  <div class="section-intro">
+    <strong>Section C covers (MEGA-SECTION):</strong> DS intro + operations, Algorithm Complexity, Big O notation, Time-Space trade-off, Arrays &amp; Strings, Stack &amp; applications (infix→postfix), Searching (linear + binary), Sorting (bubble, selection, insertion, quick, merge, heap), Linked Lists (singly + doubly).<br>
+    <strong>What changed:</strong> Three old sections collapsed into one. Pool is huge but all topics have PYQ history. Stack is now officially in this section. Strings is a new explicit addition. Section C gives the most preparation ROI per hour.
+  </div>
+  
+  <div class="immortal-box">
+    <div class="im-title">Stack + Infix→Postfix (0.93) and Linked Lists (0.93) — both S-tier · 5/6 years each</div>
+    These are the two safest questions in the entire exam. They appear in almost every paper. Write them from memory without looking anything up. These two answers alone = 30 marks.
+  </div>
+
+  <table class="topic-table">
+    <thead>
+      <tr><th>Topic</th><th>PYQ frequency</th><th>Prediction score</th><th>Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="topic-name">Stack + Applications (Infix→Postfix)</div>
+          <div class="topic-type">Algorithm · Code — push/pop, expression conversion, trace</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">5/6 years · Consistently rising ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 93%;"></div></div>
+            <span class="score-num">0.93</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Near certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Linked Lists (singly + doubly)</div>
+          <div class="topic-type">Algorithm · Code — insert, delete, reverse, traversal</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">5/6 years · Rising ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 93%;"></div></div>
+            <span class="score-num">0.93</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Near certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Arrays (1D, 2D, 3D · memory representation)</div>
+          <div class="topic-type">Numerical · Theory — row/col major, address calculation</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Stable</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 87%;"></div></div>
+            <span class="score-num">0.87</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Near certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">DS Intro + Algorithm Complexity + Big O</div>
+          <div class="topic-type">Theory — classifications, O/Θ/Ω notations, time-space trade-off</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">5/6 years · Almost immortal</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-a" style="width: 81%;"></div></div>
+            <span class="score-num">0.81</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-a">A · Very likely</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Binary Search</div>
+          <div class="topic-type">Algorithm · Numerical — recursive + iterative, complexity</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">4/6 years · Stable</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-a" style="width: 74%;"></div></div>
+            <span class="score-num">0.74</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-a">A · Very likely</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Selection Sort</div>
+          <div class="topic-type">Algorithm · Numerical — algorithm + trace + O(n²)</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">3/6 years · Rising ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 64%;"></div></div>
+            <span class="score-num">0.64</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Quick Sort</div>
+          <div class="topic-type">Algorithm · Numerical — partition, best/worst complexity</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">2/6 years · Cooling ↓</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 58%;"></div></div>
+            <span class="score-num">0.58</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Bubble Sort</div>
+          <div class="topic-type">Algorithm · Numerical — passes, trace, complexity</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">2/6 years · Returned in D24</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 58%;"></div></div>
+            <span class="score-num">0.58</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Strings<span class="danger-flag">NEW ADDITION</span></div>
+          <div class="topic-type">Theory — string operations, C++ string class basics</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--amber); margin-top: 3px;">0/6 years · Explicitly added</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-c" style="width: 40%;"></div></div>
+            <span class="score-num">0.40</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-c">D · Low</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="font-size: 13px; color: var(--color-text-secondary); padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+    <strong style="color: var(--color-text-primary);">Sorting strategy:</strong> You only need ONE sorting algorithm at exam-ready level. Selection Sort is the safest (3/6, rising trend, simple to trace). Know it perfectly. Learn Bubble Sort as backup (returned in D24). Quick Sort is higher risk in terms of complexity to write under pressure.
+  </div>
+</div>
+
+<div id="tab-secD" class="tab-content">
+  <div class="section-intro">
+    <strong>Section D covers:</strong> Queue (description, applications, array implementation, priorities), Trees (BST, AVL Trees, B-Trees, B+ Trees), Graphs (adjacency matrix/list, traversal algorithms, shortest path), File Organization (Sequential, Indexed).<br>
+    <strong>What changed:</strong> Queue moved here from old Section B. Trees, Graphs, and File Organization are ENTIRELY NEW — zero PYQ history. Section D is the highest-variance section. The paper setter MUST introduce at least one of these new topics.
+  </div>
+
+  <div class="immortal-box">
+    <div class="im-title"><i class="ti ti-crown" aria-hidden="true"></i> Queue — 6/6 years, score 1.00 — IMMORTAL</div>
+    Do not attempt Section D without knowing Queue thoroughly. Queue insert/delete algorithm, circular queue implementation, and comparison with stack will be tested. This is the most reliable question in the entire exam.
+  </div>
+
+  <table class="topic-table">
+    <thead>
+      <tr><th>Topic</th><th>PYQ frequency</th><th>Prediction score</th><th>Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="topic-name">Queue — structure, operations, applications</div>
+          <div class="topic-type">Theory · Algorithm — insert, delete, circular queue</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--green); margin-top: 3px;">6/6 years · IMMORTAL</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-s" style="width: 100%;"></div></div>
+            <span class="score-num">1.00</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-s">S · Certain</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Circular Queue</div>
+          <div class="topic-type">Algorithm · Diagram — front/rear pointers, insert/delete</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">3/6 years · Rising ↑</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 65%;"></div></div>
+            <span class="score-num">0.65</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Solid bet</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Trees (BST + AVL + B-Tree)<span class="danger-flag">NEW · HIGH EV</span></div>
+          <div class="topic-type">Theory · Diagram — insertions, traversals, rotations</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--red); margin-top: 3px;">0/6 years · First-paper near-guaranteed</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 66%;"></div></div>
+            <span class="score-num">0.66</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Danger zone</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Graphs (adjacency matrix/list)<span class="danger-flag">NEW · HIGH EV</span></div>
+          <div class="topic-type">Theory · Diagram — representation, BFS/DFS traversal</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--red); margin-top: 3px;">0/6 years · First-paper near-guaranteed</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 66%;"></div></div>
+            <span class="score-num">0.66</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Danger zone</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">Priority Queue</div>
+          <div class="topic-type">Theory — definition, implementation, comparison</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-hit"></div>
+            <div class="dot dot-miss"></div>
+            <div class="dot dot-miss"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--color-text-secondary); margin-top: 3px;">1/6 years · Usually asked as sub-part</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-c" style="width: 50%;"></div></div>
+            <span class="score-num">0.50</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-c">C · Medium</span></td>
+      </tr>
+      <tr>
+        <td>
+          <div class="topic-name">File Organization (Sequential/Indexed)<span class="danger-flag">NEW</span></div>
+          <div class="topic-type">Theory — techniques, comparison, use cases</div>
+        </td>
+        <td>
+          <div class="freq-dots">
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+            <div class="dot dot-new"></div>
+          </div>
+          <div style="font-size: 11px; color: var(--amber); margin-top: 3px;">0/6 years · Likely asked alongside file handling</div>
+        </td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar"><div class="score-fill fill-b" style="width: 63%;"></div></div>
+            <span class="score-num">0.63</span>
+          </div>
+        </td>
+        <td><span class="tier-pill tier-b">B · Danger zone</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="danger-box">
+    <div class="danger-title">BST crash prep (45 min — extremely high expected value)</div>
+    <ul>
+      <li>Definition: BST property — left child &lt; root &lt; right child</li>
+      <li>Insertion algorithm: compare with root, go left or right recursively</li>
+      <li>Traversals: Inorder (sorted output), Preorder, Postorder</li>
+      <li>Practice: insert {50, 30, 70, 20, 40, 60, 80} and draw the tree + give inorder</li>
+      <li>Know the difference between BST, AVL (balanced, rotations), and B-Tree (multiway)</li>
+    </ul>
+    Even if asked for AVL or Graphs, starting with BST definition + drawing BST earns 5-7 marks minimum.
+  </div>
+</div>
+
+<div id="tab-paper" class="tab-content">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+    Generated using the weighted probability model (PYQ frequency × 0.40 + Syllabus weight × 0.35 + Trend × 0.25) plus first-paper bonus for all new topics. These are the questions most likely to appear — not guaranteed.
+  </div>
+
+  <div class="section-header-bar">
+    <span class="section-letter">Section A</span>
+    <span class="badge badge-purple">Attempt 1 question</span>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q1 (Most likely)</span>
+      <span class="q-prob prob-certain">Near certain</span>
+    </div>
+    <div class="q-text">(a) What is a Constructor in C++? Why is it needed? Explain the different types of Constructors with examples. Write a C++ class with a parameterized constructor and destructor that allocates and deallocates memory dynamically. (b) What are Access Specifiers in C++? Explain public, private, and protected with examples showing their scope in inheritance.</div>
+    <div class="q-marks">Expected format: (a) 8 marks · (b) 7 marks</div>
+    <div class="q-keypoints"><strong>Key points:</strong> Default / parameterized / copy constructor syntax · Destructor with ~ · new and delete in constructor/destructor · Table of access specifier visibility across base/derived classes</div>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q2 (Backup for Section A)</span>
+      <span class="q-prob prob-high">Very likely</span>
+    </div>
+    <div class="q-text">Explain the concept of Object-Oriented Programming. Compare OOP with Procedural Programming. What are the key OOP principles — Encapsulation, Inheritance, Polymorphism, Abstraction? Explain each with an example in C++. Define a class and show how objects are created and accessed.</div>
+    <div class="q-marks">Expected format: 15 marks full question</div>
+    <div class="q-keypoints"><strong>Key points:</strong> Comparison table OOP vs Procedural · 4 OOP principles with one-line definitions + C++ code snippet each · Class definition syntax · Object creation and member access via dot operator</div>
+  </div>
+
+  <div class="section-header-bar" style="margin-top: 1.25rem;">
+    <span class="section-letter">Section B</span>
+    <span class="badge badge-blue">Attempt 1 question</span>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q3 (Most likely)</span>
+      <span class="q-prob prob-certain">Near certain</span>
+    </div>
+    <div class="q-text">(a) What is Inheritance in C++? Explain the different types of Inheritance with examples. Distinguish between overloading and overriding. Discuss the ambiguity problem in Multiple Inheritance and how it can be resolved. (b) What are Virtual Functions in C++? Explain how they support runtime polymorphism with a C++ program.</div>
+    <div class="q-marks">Expected format: (a) 9 marks · (b) 6 marks</div>
+    <div class="q-keypoints"><strong>Key points:</strong> Types of inheritance (single/multiple/multilevel/hierarchical/hybrid) with diagrams · Overloading = same function name, different params, compile time · Overriding = same signature in derived class, runtime · Diamond problem + virtual base class solution · virtual keyword, vptr/vtable concept (brief)</div>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q4 (Backup — high expected value)</span>
+      <span class="q-prob prob-high">Very likely + Danger zone</span>
+    </div>
+    <div class="q-text">(a) What is Operator Overloading? Write a C++ program to overload the + operator for a class. List the operators that cannot be overloaded. (b) What are Friend Functions and Friend Classes in C++? Explain with an example. How does a friend function access private members? (c) Explain File Handling in C++. Write a program to write class objects to a file and read them back.</div>
+    <div class="q-marks">Expected format: (a) 5 · (b) 5 · (c) 5 marks — or any two as 8+7</div>
+    <div class="q-keypoints"><strong>Key points (a):</strong> operator keyword syntax · unoverloadable: :: . .* sizeof ?: <br><strong>Key points (b):</strong> friend keyword · can access private members · not a member function <br><strong>Key points (c):</strong> fstream include · ofstream write() with reinterpret_cast · ifstream read() — even pseudocode earns marks</div>
+  </div>
+
+  <div class="section-header-bar" style="margin-top: 1.25rem;">
+    <span class="section-letter">Section C</span>
+    <span class="badge badge-teal">Attempt 1 question</span>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q5 (Most likely)</span>
+      <span class="q-prob prob-certain">Near certain</span>
+    </div>
+    <div class="q-text">(a) What is a Stack? Explain its implementation using arrays. List the applications of Stack. Write an algorithm to convert an Infix expression to Postfix expression. Apply your algorithm on the expression: A + B * C - D / E. (b) Explain Algorithm Complexity. Describe the Big O, Theta, and Omega notations with examples. Why is reducing time complexity preferred over space complexity?</div>
+    <div class="q-marks">Expected format: (a) 9 marks · (b) 6 marks</div>
+    <div class="q-keypoints"><strong>Key points (a):</strong> LIFO definition · push/pop/peek operations · precedence table for infix→postfix · Trace the expression step-by-step showing stack state<br><strong>Key points (b):</strong> Big O = upper bound · Theta = tight bound · Omega = lower bound · O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²)</div>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q6 (Backup for Section C)</span>
+      <span class="q-prob prob-certain">Near certain</span>
+    </div>
+    <div class="q-text">(a) What are Linked Lists? Explain the advantages of Linked Lists over Arrays. Describe Singly and Doubly Linked Lists. Write algorithms for insertion and deletion at a given position in a Singly Linked List. (b) Explain Binary Search. Write the recursive Binary Search algorithm and trace it on the array: [3, 7, 12, 19, 25, 31, 44, 58] to search for element 25. Analyze its complexity.</div>
+    <div class="q-marks">Expected format: (a) 8 marks · (b) 7 marks</div>
+    <div class="q-keypoints"><strong>Key points (a):</strong> Node structure (data + next pointer) · Advantages: dynamic size, easy insert/delete · Show node diagram · Insertion: prev→next = new, new→next = curr · Deletion: prev→next = curr→next<br><strong>Key points (b):</strong> mid = (low+high)/2 · Compare mid with target · Recurse left or right · O(log n) best/avg, O(log n) worst</div>
+  </div>
+
+  <div class="section-header-bar" style="margin-top: 1.25rem;">
+    <span class="section-letter">Section D</span>
+    <span class="badge badge-amber">Attempt 1 question</span>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q7 (Certain)</span>
+      <span class="q-prob prob-certain">Near certain — 6/6 history</span>
+    </div>
+    <div class="q-text">Define Queue. What are its applications? How is a Queue implemented using arrays? Explain Circular Queue and how it overcomes the limitation of a Linear Queue. Write algorithms to insert and delete an element from a Circular Queue with the help of a suitable example. Also explain Priority Queue.</div>
+    <div class="q-marks">Expected format: 15 marks</div>
+    <div class="q-keypoints"><strong>Key points:</strong> FIFO definition · Queue uses: CPU scheduling, BFS, print queue · Limitation of linear queue (wasted space even when empty) · Circular queue: rear = (rear+1) % MAX · Insert condition: (rear+1)%MAX ≠ front · Delete: front = (front+1)%MAX · Priority queue: ordered by priority, not FIFO</div>
+  </div>
+
+  <div class="predicted-q">
+    <div class="q-header">
+      <span class="q-num">Q8 (Wildcard — high expected value)</span>
+      <span class="q-prob prob-danger">Danger zone · High EV</span>
+    </div>
+    <div class="q-text">(a) What is a Binary Search Tree (BST)? What properties does it satisfy? Insert the following elements into a BST and draw the resulting tree: 50, 30, 70, 20, 40, 60, 80. Write the Inorder, Preorder, and Postorder traversals. (b) What is a Graph? Explain how a graph can be represented using an Adjacency Matrix and an Adjacency List. What are the various graph traversal algorithms?</div>
+    <div class="q-marks">Expected format: (a) 9 marks · (b) 6 marks</div>
+    <div class="q-keypoints"><strong>Key points (a):</strong> BST property: left &lt; root &lt; right · Draw the tree (7 nodes) · Inorder: 20,30,40,50,60,70,80 (sorted!) · Preorder: 50,30,20,40,70,60,80 · Postorder: 20,40,30,60,80,70,50<br><strong>Key points (b):</strong> Directed vs undirected · Adjacency matrix: n×n 0/1 matrix · Adjacency list: linked list per vertex · BFS (queue-based) vs DFS (stack/recursive)</div>
+  </div>
+</div>
+
+<div id="tab-plan" class="tab-content">
+  <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem; line-height: 1.5; padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+    <strong style="color: var(--color-text-primary);">Strategy:</strong> Always write, never just read. Write the algorithm/definition from memory, then check. Clock yourself — each question should take ≤15 min in the exam.
+  </div>
+
+  <div class="plan-day">
+    <div class="plan-day-title">
+      <span class="badge badge-blue">Day 1</span>
+      OOP sections — Sections A and B
+    </div>
+
+    <div class="plan-block">
+      <div class="plan-time">0 – 1.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Constructors &amp; Destructors (Tier 1 — write from memory)
+          <div class="plan-task-note">Types: default, parameterized, copy · Destructor · Dynamic alloc example · Access specifiers table</div>
+        </div>
+        <span class="tier-pill tier-s">S</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">1.5 – 2.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Classes &amp; Objects + OOP vs Procedural
+          <div class="plan-task-note">Class definition · Object creation · OOP principles table · Comparison with procedural</div>
+        </div>
+        <span class="tier-pill tier-a">A</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">2.5 – 4.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Inheritance — all forms (Tier 1 — write from memory)
+          <div class="plan-task-note">All 5 types with diagrams · Overloading vs overriding · Multiple inheritance ambiguity · Virtual base class</div>
+        </div>
+        <span class="tier-pill tier-s">S</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">4.5 – 5.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Operator Overloading (Tier 1)
+          <div class="plan-task-note">Rules · operator keyword · Binary overload program · Operators that CANNOT be overloaded</div>
+        </div>
+        <span class="tier-pill tier-a">A</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">5.5 – 6.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Virtual Functions + Polymorphism (Tier 2 — understand, not memorise)
+          <div class="plan-task-note">Compile-time vs runtime polymorphism · virtual keyword · vtable concept (just the concept)</div>
+        </div>
+        <span class="tier-pill tier-b">B</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">6.5 – 7.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Friend Functions + File Handling (Tier 3 — statement level)
+          <div class="plan-task-note">friend keyword syntax · fstream basics · write/read class objects pseudocode</div>
+        </div>
+        <span class="tier-pill tier-b">B · Danger</span>
+      </div>
+    </div>
+    <div class="plan-block" style="opacity: 0.7;">
+      <div class="plan-time">7.5h+</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Rest · No new topics after 7.5 hours of study
+          <div class="plan-task-note">Sleep is exam prep. Fatigue costs marks.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan-day">
+    <div class="plan-day-title">
+      <span class="badge badge-teal">Day 2</span>
+      DS sections — Sections C and D
+    </div>
+
+    <div class="plan-block">
+      <div class="plan-time">0 – 2h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Stack + Infix→Postfix (Tier 1 — write algorithm twice)
+          <div class="plan-task-note">Push/pop operations · Precedence table · Full trace of A+B*C-D/E step by step · Applications list</div>
+        </div>
+        <span class="tier-pill tier-s">S</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">2 – 4h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Linked Lists — singly + doubly (Tier 1 — write from memory)
+          <div class="plan-task-note">Node structure · Insert at beginning/end/position · Delete · Reverse · Difference singly vs doubly</div>
+        </div>
+        <span class="tier-pill tier-s">S</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">4 – 5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Arrays + Big O + DS Complexity
+          <div class="plan-task-note">Row-major formula · Address calculation · Big O/Theta/Omega · Time-space trade-off definition</div>
+        </div>
+        <span class="tier-pill tier-a">A</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">5 – 6h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Binary Search + Selection Sort
+          <div class="plan-task-note">Binary search recursive algorithm + trace · Selection sort algorithm + trace on 5 numbers · O(n²) complexity</div>
+        </div>
+        <span class="tier-pill tier-a">A</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">6 – 7.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Queue — full operations + Circular Queue (IMMORTAL — must know)
+          <div class="plan-task-note">FIFO · Insert/delete with front/rear · Circular queue formula (rear+1)%MAX · Draw example · Priority queue definition</div>
+        </div>
+        <span class="tier-pill tier-s">S · Immortal</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">7.5 – 8.5h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          BST (Tier 3 — danger zone, 45 min max)
+          <div class="plan-task-note">BST property · Insert {50,30,70,20,40,60,80} and draw · Inorder/Preorder/Postorder · AVL = balanced BST (mention only)</div>
+        </div>
+        <span class="tier-pill tier-b">B · Danger</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">8.5 – 9h</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Graphs — statement level only
+          <div class="plan-task-note">Definition · Directed vs undirected · Adjacency matrix (draw 4-node example) · BFS/DFS one-line description</div>
+        </div>
+        <span class="tier-pill tier-b">B · Danger</span>
+      </div>
+    </div>
+    <div class="plan-block">
+      <div class="plan-time">9h+</div>
+      <div class="plan-task">
+        <div class="plan-task-inner">
+          Stop studying. Rest before the exam.
+          <div class="plan-task-note">Rule 9: No new topics in last 2 hours. Write, don't read. Stop 15 min before exam.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marks-calc">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px;">Zero-risk marks path (Tier 1 topics only, 75% execution)</div>
+    <div class="marks-row">
+      <span class="marks-label">Stack + Infix→Postfix (Section C)</span>
+      <span class="marks-value">15 × 0.75 = 11.25</span>
+    </div>
+    <div class="marks-row">
+      <span class="marks-label">Linked Lists (Section C)</span>
+      <span class="marks-value">15 × 0.75 = 11.25</span>
+    </div>
+    <div class="marks-row">
+      <span class="marks-label">Queue + Circular Queue (Section D)</span>
+      <span class="marks-value">15 × 0.75 = 11.25</span>
+    </div>
+    <div class="marks-row">
+      <span class="marks-label">Constructors &amp; Destructors (Section A)</span>
+      <span class="marks-value">15 × 0.75 = 11.25</span>
+    </div>
+    <div class="marks-row">
+      <span class="marks-label">Inheritance (Section B)</span>
+      <span class="marks-value">15 × 0.75 = 11.25</span>
+    </div>
+    <div class="marks-row marks-total">
+      <span class="marks-label">Total (Tier 1 only · 75% execution)</span>
+      <span class="marks-value">56.25 / 75 = 75%</span>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">
+    Tier 2 and Danger Zone prep is upside, not base. The five topics above already put you at 75% if executed at only 75% quality. Perfect execution of five topics = 100%.
+  </div>
+</div>
+
+<script>
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
